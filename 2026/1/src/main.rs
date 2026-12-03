@@ -28,18 +28,10 @@ fn main() -> Result<()> {
     Ok(())
 }
 
-fn get_three_biggest_multiply(count: HashMap<u16,u32>) -> Result<u32> {
-    let mut current_bigest: [(u16, u32); 3] = [(0,0);3];
-    for (id,value) in count {
-        if value > current_bigest[0].1 {
-            current_bigest[0] = (id, value);
-        } else if value > current_bigest[1].1 {
-            current_bigest[1] = (id, value); 
-        } else if value > current_bigest[2].1 {
-            current_bigest[2] = (id, value);
-        }
-    }
-    Ok(current_bigest[0].0 as u32*current_bigest[1].0 as u32*current_bigest[2].0 as u32)
+fn get_three_biggest_multiply(count: HashMap<u16, u32>) -> Result<u32> {
+    let mut sorted: Vec<_> = count.into_iter().collect();
+    sorted.sort_by_key(|&(_, n)| std::cmp::Reverse(n));
+    Ok(sorted.iter().take(3).map(|&(id, _)| id as u32).product())
 }
 
 #[cfg(test)]
