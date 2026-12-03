@@ -1,0 +1,23 @@
+Cargo.toml
+  s_ccf0187746b5e5::t_b78e7e851a61ac 1-3
+new-day.sh
+  s_ccf0187746b5e5::t_28e6f886d70142 1-12
+template.rs
+  s_ccf0187746b5e5::t_a70e8698be63b5 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b3ba0d9eb7a62f11fad5e374c198979857c3d413",
+  "prompts": {},
+  "sessions": {
+    "s_ccf0187746b5e5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f62ec042-c65c-4a2f-837f-34b81d3b0a4a",
+        "model": "unknown"
+      },
+      "human_author": "Nicolas Rodriguez-Alvarez <me@nichokas.eu>"
+    }
+  }
+}
