@@ -1,36 +1,41 @@
-use std::fs::File;
 use anyhow::Result;
-use std::io::{self, BufRead, BufReader};
 use std::collections::HashMap;
+use std::fs::File;
+use std::io::{self, BufRead, BufReader};
 
-fn part1(line: &str, count: &mut HashMap<u16,u32>) -> Result<()> {
+fn count(line: &str, count: &mut HashMap<u16, u32>) -> Result<()> {
     let id = line.parse::<u16>()?;
     match count.get_mut(&id) {
-        Some(record) => {*record += 1},
-        None => {count.insert(id, 1);}
+        Some(record) => *record += 1,
+        None => {
+            count.insert(id, 1);
+        }
     };
     Ok(())
-}
-
-fn part2(line: &str) -> u64 {
-    todo!()
 }
 
 fn main() -> Result<()> {
     let mut reader = BufReader::new(File::open("./input.txt")?);
     let mut line = String::new();
-    let mut count: HashMap<u16, u32> = HashMap::new();
+    let mut storage: HashMap<u16, u32> = HashMap::new();
     while reader.read_line(&mut line)? != 0 {
-        part1(&line.trim_end(), &mut count)?;
+        count(&line.trim_end(), &mut storage)?;
         line.clear();
     }
-    println!("{}", get_three_biggest_multiply(count)?);
+    println!("Part one: {}", get_three_biggest_multiply(&storage)?);
+    print!("Part two: {}", get_three_smallest_multiply(storage)?);
     Ok(())
 }
 
-fn get_three_biggest_multiply(count: HashMap<u16, u32>) -> Result<u32> {
+fn get_three_biggest_multiply(count: &HashMap<u16, u32>) -> Result<u32> {
     let mut sorted: Vec<_> = count.into_iter().collect();
     sorted.sort_by_key(|&(_, n)| std::cmp::Reverse(n));
+    Ok(sorted.iter().take(3).map(|&(id, _)| *id as u32).product())
+}
+
+fn get_three_smallest_multiply(count: HashMap<u16, u32>) -> Result<u32> {
+    let mut sorted: Vec<_> = count.into_iter().collect();
+    sorted.sort_by_key(|&(_, n)| n);
     Ok(sorted.iter().take(3).map(|&(id, _)| id as u32).product())
 }
 
