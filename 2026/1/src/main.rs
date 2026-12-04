@@ -38,21 +38,3 @@ fn get_three_smallest_multiply(count: HashMap<u16, u32>) -> Result<u32> {
     sorted.sort_by_key(|&(_, n)| n);
     Ok(sorted.iter().take(3).map(|&(id, _)| id as u32).product())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const EXAMPLE: &str = "\
-";
-
-    #[test]
-    fn example_part1() {
-        assert_eq!(part1(EXAMPLE), 0);
-    }
-
-    #[test]
-    fn example_part2() {
-        assert_eq!(part2(EXAMPLE), 0);
-    }
-}
