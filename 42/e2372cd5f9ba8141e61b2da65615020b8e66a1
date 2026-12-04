@@ -1,0 +1,14 @@
+2026/1/src/main.rs
+  h_4221ae13ba15cb 3-4,6,9-12,20,22,25-26,30,33-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42e2372cd5f9ba8141e61b2da65615020b8e66a1",
+  "prompts": {},
+  "humans": {
+    "h_4221ae13ba15cb": {
+      "author": "Nicolas Rodriguez-Alvarez <me@nichokas.eu>"
+    }
+  }
+}
